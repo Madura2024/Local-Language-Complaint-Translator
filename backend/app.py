@@ -18,7 +18,7 @@ def translate_complaint():
         return jsonify({'status': 'ok'}), 200
         
     try:
-        data = request.json
+        data = request.get_json(silent=True)
         if not data:
             return jsonify({"error": "Invalid JSON data received"}), 400
             
